@@ -1,0 +1,39 @@
+# Changelog
+
+## 1.4.0 (2026-12-10)
+
+- One-click install for Claude Desktop on macOS: download `google-health-mcp.mcpb` from the latest release and double-click it. Paste your OAuth Client ID and Secret, and the first question opens the Google sign-in page in your browser.
+- Animated demo at the top of the README.
+
+## 1.3.1 (2026-12-10)
+
+- Clearer descriptions for six tools (activity, heart rate zones, VO2 max, temperature, blood glucose, mindfulness): when to use each one and its default date range.
+- Setup hints and errors now show the npx command instead of the old `./health setup`.
+
+## 1.3.0 (2026-12-10)
+
+- Published to npm as `@stasnowaczyk/google-health-mcp`: local mode now installs with `npx -y @stasnowaczyk/google-health-mcp setup`, no clone needed.
+- Listed in the official MCP Registry as `io.github.stasnowaczyk/google-health-mcp`.
+- Project page: https://stasnowaczyk.github.io/google-health-mcp/
+
+## 1.2.0 (2026-12-10)
+
+- New tool `health_workout_route`: GPS route of a workout (distance, elevation gain, bounds, track points) via the TCX export.
+- `health_workouts` shows whether GPS was recorded.
+- New read-only scope: `googlehealth.location.readonly`. Existing users: add it in Google Cloud and reconnect.
+
+## 1.1.0 (2026-12-10)
+
+- New tools: `health_body` (weight, body fat, height, BMI), `health_temperature` (nightly skin temperature, core temperature), `health_nutrition_and_hydration`, `health_blood_glucose`, `health_heart_rhythm` (ECG, irregular rhythm notifications), `health_mindfulness`, and `health_raw_data` for any of 36 data types.
+- `health_activity` adds floors, elevation gain, sedentary time and active calories.
+- `health_vo2max` adds individual readings and per-run VO2 max.
+- New read-only scopes: nutrition, ECG, irregular rhythm notifications, mindfulness. Existing users: add them in Google Cloud and reconnect.
+
+## 1.0.0 (2026-12-10)
+
+First public release.
+
+- Remote mode: Cloudflare Worker with OAuth, works in Claude web, mobile and desktop. One-click deploy.
+- Local mode: Claude Desktop on macOS, tokens in the Keychain.
+- 11 read-only tools on the Google Health API: daily overview, sleep, HRV, resting heart rate, SpO2 and breathing rate, activity, heart-rate zones, intraday heart rate, workouts, VO2 max, connection status.
+- English README, Polish setup guide, privacy policy.

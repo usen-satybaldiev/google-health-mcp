@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "google-health-mcp",
+  "main": "src/remote/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // IANA time zone used for "today" and for local times.
+    "TIME_ZONE": "Asia/Bishkek"
+  },
+  // Secrets (set with `npx wrangler secret put NAME` or in the dashboard):
+  //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+  // Optional secrets:
+  //   ALLOWED_EMAILS         comma-separated Google accounts allowed to sign in (recommended)
+  //   COOKIE_ENCRYPTION_KEY  key for consent cookies (derived from the client secret if unset)
+  "kv_namespaces": [{ "binding": "OAUTH_KV","id": "7462c9af01d74515b44e11d66900f5be" }],
+  "observability": { "enabled": true },
+  "dev": { "port": 8788 }
+}
