@@ -58,6 +58,7 @@ app.get("/", (c) =>
       `<p>Add this URL as a custom connector in Claude:</p><p><code>${new URL("/mcp", c.req.url).href}</code></p>`,
   ),
 );
+app.get("/privacy", (c) => page("Privacy Policy", "<p>This private server is used only by its owner to show his own Google Health data (activity, sleep) in Claude. Access is read-only. No health data is stored; only an encrypted sign-in token is kept. Data is not sold, shared or used for advertising. Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at any time at https://myaccount.google.com/permissions.</p><p>Full policy: https://github.com/stasnowaczyk/google-health-mcp/blob/main/PRIVACY.md</p>"));
 
 app.get("/authorize", async (c) => {
   const bad = checkConfig(c.env);
